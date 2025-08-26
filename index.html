@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Home - EternsBooks</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3163/3163508.png" type="image/png">
+<style>
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body { font-family: Arial, sans-serif; background: #4b0082; color: white; }
+
+  .navbar {
+    background: #4b0082;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 2px solid #360062;
+  }
+
+  .logo { font-weight: bold; font-size: 22px; }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+
+  .nav-links li a:hover,
+  .nav-links li a.active { background: rgba(255,255,255,0.1); text-decoration: underline; }
+
+  .nav-links img { vertical-align: middle; width: 24px; height: 24px; }
+
+ 
+  .menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+  }
+
+ 
+  .hero {
+    text-align: center;
+    padding: 120px 20px 60px;
+    background: linear-gradient(to right, #4b0082, #8e44ad);
+  }
+  .hero h1 { font-size: 36px; margin-bottom: 10px; }
+  .hero p { font-size: 18px; }
+
+  .hero {
+  background: linear-gradient(to right, #4b0082, #8e44ad),
+              url('images/hero-bg.jpg') center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero-title {
+  font-size: -10px;
+  margin-bottom: 10px;
+  position: relative;
+  height: 50px; 
+  overflow: hidden;
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  position: relative;
+  height: 30px; 
+  overflow: hidden;
+}
+
+.slide-text, .slide-sub {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  opacity: 0;
+  transition: all 0.8s ease;
+  white-space: nowrap;
+}
+
+.slide-text.active, .slide-sub.active {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+
+  
+  .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  .container h2 { text-align: center; margin-bottom: 20px; color: #f3f0f4; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0px 8px 16px rgba(0,0,0,0.2); }
+  .card h3 { margin-bottom: 10px; color: #4b0082; }
+  .card .state { font-size: 14px; color: #555; margin-bottom: 5px; }
+  .card .price { font-weight: bold; font-size: 16px; margin-bottom: 15px; color: green; }
+  .card button { background: #4b0082; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+  .card button:hover { background: #360062; transform: scale(1.05); }
+
+ 
+  .news-section {
+    background: #f5f5f5;
+    color: black;
+    padding: 15px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 8px;
+    margin: 30px auto;
+    max-width: 900px;
+  }
+  .news-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .news-ticker {
+    display: flex;
+    gap: 50px;
+    animation: scrollNews 15s linear infinite;
+  }
+  .news-item { white-space: nowrap; font-size: 1rem; color: #333; }
+  @keyframes scrollNews {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+ 
+  .about-preview {
+    text-align: center;
+    padding: 40px 20px;
+    background: white;
+    color: black;
+    margin: 30px auto;
+    max-width: 900px;
+    border-radius: 8px;
+  }
+  .about-preview h2 { margin-bottom: 15px; color: #4b0082; }
+  .about-preview p {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .about-preview a {
+    color: #4b0082;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .about-preview a:hover { text-decoration: underline; }
+
+ 
+  .subscribe {
+    background: #f4f4f4;
+    color: black;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 12px;
+  }
+  .subscribe input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  .subscribe button {
+    padding: 10px 20px;
+    background: #4b0082;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+  .subscribe button:hover { background: #360062; }
+
+
+  footer { background: #4b0082; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+
+  
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+  .fade-in.show { opacity: 1; transform: translateY(0); }
+
+
+  @media screen and (max-width: 768px) {
+    .menu-toggle { display: block; }
+
+    .nav-links {
+      position: fixed;
+      top: 60px;
+      right: -300px;
+      width: 250px;
+      height: calc(100% - 60px);
+      background: #4b0082;
+      flex-direction: column;
+      gap: 15px;
+      padding: 20px;
+      transition: right 0.3s ease-in-out;
+      z-index: 999;
+    }
+
+    .nav-links.active { right: 0; }
+    .nav-links li a { font-size: 18px; }
+
+
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo">EternsBooks</div>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html">Blogs</a></li>
+      <li><a href="profile.html" title="Profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Profile">
+      </a></li>
+    </ul>
+  </nav>
+</header>
+
+<header class="hero fade-in">
+  <div class="hero-content">
+    <h2 class="hero-title">
+      <span class="slide-text active">Welcome to EternsBooks</span>
+      <span class="slide-text">Discover world of Entertainment</span>
+      <span class="slide-text">Connect, Learn & Grow</span>
+    </h2>
+
+    <p class="hero-sub">
+      <span class="slide-sub active">Your online tickets store.</span>
+      <span class="slide-sub">A world of stories at your fingertips.</span>
+      <span class="slide-sub">Join a community that inspires growth.</span>
+    </p>
+
+    <a href="about.html" class="btn">Learn More</a>
+  </div>
+</header>
+
+
+
+
+<section class="container fade-in" id="shows">
+  <h2>Available Shows</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🎭 Lagos Theatre Night</h3>
+      <p class="state">📍 Lagos</p>
+      <p class="price">💵 ₦5,000</p>
+      <button onclick="bookShow('Lagos Theatre Night', '₦5,000')">Book Now</button>
+    </div>
+    <div class="card">
+      <h3>🎤 Abuja Live <br>Music</h3>
+      <p class="state">📍 Abuja</p>
+      <p class="price">💵 ₦5,000</p>
+      <button onclick="bookShow('Abuja Live Music', '₦7,500')">Book Now</button>
+    </div>
+    <div class="card">
+      <h3>🎬 Port Harcourt Film Fest</h3>
+      <p class="state">📍 Port Harcourt</p>
+      <p class="price">💵 ₦5,000</p>
+      <button onclick="bookShow('Port Harcourt Film Fest', '₦10,000')">Book Now</button>
+    </div>
+    <div class="card">
+      <h3>🎨 Jos Art Exhibition</h3>
+      <p class="state">📍 Jos</p>
+      <p class="price">💵 ₦5,000</p>
+      <button onclick="bookShow('Jos Art Exhibition', '₦3,500')">Book Now</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="about-preview fade-in">
+  <h2>About Us</h2>
+  <p>
+    EternsBooks is more than a platform — it’s a community where literature, art,
+    and culture come together. We connect book lovers, event enthusiasts, and
+    creatives across Nigeria and beyond.
+  </p>
+  <a href="about.html">Read more →</a>
+</section>
+
+
+<section class="news-section fade-in">
+  <div class="news-title">📢 Latest News</div>
+  <div class="news-ticker">
+    <div class="news-item">🎭 Lagos Theatre Night — 25 Aug 2025</div>
+    <div class="news-item">📚 New Book Releases Now Available</div>
+    <div class="news-item">🎨 Jos Art Exhibition — 10 Sep 2025</div>
+    <div class="news-item">🎶 Abuja Live Music Festival Coming Soon</div>
+  </div>
+</section>
+
+<section class="subscribe fade-in" id="subscribe">
+  <h2>Get the Latest Updates</h2>
+  <p>Subscribe with your email to never miss a show!</p>
+  <form id="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer class="fade-in">
+  <p>&copy; 2025 EternsBooks. All rights reserved.</p>
+  <p>Contact: info@eternsbooks.com</p>
+</footer>
+
+<script>
+ 
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+    menuToggle.textContent = navLinks.classList.contains("active") ? "✖" : "☰";
+  });
+
+  
+  const faders = document.querySelectorAll('.fade-in');
+  const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+  const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    });
+  }, appearOptions);
+  faders.forEach(fader => appearOnScroll.observe(fader));
+
+  
+  function bookShow(title, price) {
+    localStorage.setItem("selectedShow", title);
+    localStorage.setItem("selectedPrice", price);
+    window.location.href = "booking.html";
+  }
+
+
+ document.addEventListener("DOMContentLoaded", () => {
+  const headlines = document.querySelectorAll(".slide-text");
+  const subs = document.querySelectorAll(".slide-sub");
+  let index = 0;
+
+  function showNextSlide() {
+    
+    headlines[index].classList.remove("active");
+    subs[index].classList.remove("active");
+
+    index = (index + 1) % headlines.length;
+
+    headlines[index].classList.add("active");
+    subs[index].classList.add("active");
+  }
+
+  setInterval(showNextSlide, 3000); 
+});
+
+
+</script>
+<script type="module" src="js/auth-guard.js"></script>
+
+</body>
+</html>

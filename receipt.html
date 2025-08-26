@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt - EternsBooks</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3163/3163508.png" type="image/png">
+
+  <!-- QRCode & jsPDF libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background: #4b0082;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+    }
+    .receipt-container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .receipt-container h2 {
+      text-align: center;
+      color: #4b0082;
+    }
+    .receipt-container .receipt-info {
+      margin-top: 20px;
+    }
+    .receipt-info p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    #qr-code {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      width: 100px;
+      height: 100px;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .buttons button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      background: #4b0082;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .buttons button:hover {
+      background: darkviolet;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>EternsBooks</h1>
+</header>
+
+<section class="receipt-container">
+  <h2>Booking Receipt</h2>
+
+  <div id="qr-code"></div>
+
+  <div class="receipt-info">
+    <p><strong>Reference No:</strong> <span id="rRef"></span></p>
+    <p><strong>Show:</strong> <span id="rShow"></span></p>
+    <p><strong>Tickets:</strong> <span id="rTickets"></span></p>
+    <p><strong>Seat:</strong> <span id="rSeat"></span></p>
+    <p><strong>Date:</strong> <span id="rDate"></span></p>
+    <p><strong>Time:</strong> <span id="rTime"></span></p>
+    <p><strong>Total Price:</strong> <span id="rTotal"></span></p>
+  </div>
+
+
+  <div class="buttons">
+    <button onclick="window.location.href='index.html'">Back to Home</button>
+    <button id="downloadBtn">Download Receipt</button>
+  </div>
+</section>
+<br><br><br><br>
+<footer>
+  &copy; 2025 EternsBooks. All rights reserved.
+</footer>
+
+<script>
+  const bookingData = JSON.parse(localStorage.getItem("bookingData")) || {};
+
+  
+  
+  function generateRef() {
+    const date = new Date();
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+    return `REF-${y}${m}${d}-${rand}`;
+  }
+
+  let refNumber = localStorage.getItem("refNumber");
+  if (!refNumber) {
+    refNumber = generateRef();
+    localStorage.setItem("refNumber", refNumber);
+  }
+
+  
+  document.getElementById("rShow").textContent = bookingData.show || "-";
+  document.getElementById("rTickets").textContent = bookingData.tickets || "-";
+  document.getElementById("rSeat").textContent = bookingData.seat || "-";
+  document.getElementById("rDate").textContent = bookingData.date || "-";
+  document.getElementById("rTime").textContent = bookingData.time || "-";
+  document.getElementById("rTotal").textContent = bookingData.tickets ? `₦${bookingData.tickets * 5000}` : "₦0";
+  document.getElementById("rRef").textContent = refNumber;
+
+  
+  const qrData = `
+    Reference: ${refNumber}
+    Show: ${bookingData.show || "-"}
+    Tickets: ${bookingData.tickets || "-"}
+    Seat: ${bookingData.seat || "-"}
+    Date: ${bookingData.date || "-"}
+    Time: ${bookingData.time || "-"}
+    Total: ₦${bookingData.tickets ? bookingData.tickets * 5000 : 0}
+  `;
+  QRCode.toCanvas(document.getElementById("qr-code"), qrData, { width: 100, margin: 1 });
+
+  
+  document.getElementById("downloadBtn").addEventListener("click", async () => {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+   
+    const qrCanvas = document.createElement("canvas");
+    await QRCode.toCanvas(qrCanvas, qrData, { width: 100, margin: 1 });
+    const qrImgData = qrCanvas.toDataURL("image/png");
+
+    
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(18);
+    doc.setTextColor(128, 0, 128);
+    doc.text("EternsBooks", 20, 20);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(12);
+    doc.setTextColor(80, 80, 80);
+    doc.text("Official Payment Receipt", 20, 28);
+    doc.setDrawColor(128, 0, 128);
+    doc.line(20, 32, 190, 32);
+
+    doc.setFillColor(240, 240, 255);
+    doc.rect(20, 38, 120, 12, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12);
+    doc.setTextColor(0, 0, 0);
+    doc.text(`Reference No: ${refNumber}`, 25, 46);
+
+    let y = 65;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(12);
+    doc.setTextColor(50, 50, 50);
+    doc.text(`🎭 Show: ${bookingData.show || "-"}`, 20, y); y += 10;
+    doc.text(`🎟 Tickets: ${bookingData.tickets || "-"}`, 20, y); y += 10;
+    doc.text(`💺 Seat: ${bookingData.seat || "-"}`, 20, y); y += 10;
+    doc.text(`📅 Date: ${bookingData.date || "-"}`, 20, y); y += 10;
+    doc.text(`⏰ Time: ${bookingData.time || "-"}`, 20, y); y += 10;
+
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(0, 100, 0);
+    doc.text(`💰 Total Price: ₦${bookingData.tickets ? bookingData.tickets * 5000 : 0}`, 20, y); y += 20;
+
+    doc.setFont("helvetica", "italic");
+    doc.setFontSize(11);
+    doc.setTextColor(100, 100, 100);
+    doc.text("Thank you for booking with EternsBooks!", 20, y); 
+
+   
+    doc.addImage(qrImgData, "PNG", 140, 38, 50, 50);
+
+    doc.save("EternsBooks_Receipt.pdf");
+  });
+</script>
+
+</body>
+</html>
