@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-page="blog" data-protected>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | EternsBooks</title>
+  <meta name="description" content="Stories and tips on events, books and culture from the EternsBooks team.">
+  <meta name="theme-color" content="#050507">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>EternsBooks</a>
+    <button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="blog.html" aria-current="page">Blogs</a>
+      <a href="login.html" class="btn btn-primary btn-sm" data-auth-link>Login</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page-top">
+    <div class="container">
+      <div class="page-title reveal">
+        <h1 class="grad-text">The EternsBooks blog</h1>
+        <p>Stories, tips and ideas on events, books and culture.</p>
+      </div>
+
+      <div class="chips reveal" role="group" aria-label="Filter posts">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="events" aria-pressed="false">Events</button>
+        <button class="chip" type="button" data-filter="books" aria-pressed="false">Books</button>
+        <button class="chip" type="button" data-filter="culture" aria-pressed="false">Culture</button>
+        <button class="chip" type="button" data-filter="tips" aria-pressed="false">Tips</button>
+      </div>
+
+      <div class="post-grid" data-stagger>
+
+        <article class="glass post reveal" data-category="events">
+          <span class="post-tag">Events</span>
+          <h2>How to pick the right show for your weekend</h2>
+          <p class="post-meta">28 Oct 2024 · 3 min read</p>
+          <p>Too many options? Start with the mood you want, not the title on the poster.</p>
+          <div class="post-more" id="more-1" hidden>
+            <p>Ask yourself what kind of evening you need: something to laugh at, something to think about, or something to dance to. Theatre suits a thoughtful night, live music is perfect for letting go, and a film festival works well when you want a quieter outing.</p>
+            <p>Then check the practical details: the date, how far the venue is, and whether you’re going alone or with friends. A great show you can’t easily get to is often a worse night than a good one around the corner.</p>
+          </div>
+          <button class="post-toggle" type="button" aria-expanded="false" aria-controls="more-1">Read more</button>
+        </article>
+
+        <article class="glass post reveal" data-category="books">
+          <span class="post-tag">Books</span>
+          <h2>Five ways to build a reading habit that sticks</h2>
+          <p class="post-meta">21 Oct 2024 · 4 min read</p>
+          <p>You don’t need hours. You need a routine small enough to survive a busy week.</p>
+          <div class="post-more" id="more-2" hidden>
+            <p>Start with ten pages a day, always at the same time, such as with your morning tea or just before bed. Keep your book where you’ll see it, and keep your phone somewhere you won’t.</p>
+            <p>Pick books you actually want to read, and give yourself permission to quit one that isn’t working. Finally, talk about what you read. A friend who asks “how’s the book?” is the best motivation there is.</p>
+          </div>
+          <button class="post-toggle" type="button" aria-expanded="false" aria-controls="more-2">Read more</button>
+        </article>
+
+        <article class="glass post reveal" data-category="culture">
+          <span class="post-tag">Culture</span>
+          <h2>Why live theatre still matters in a streaming age</h2>
+          <p class="post-meta">14 Oct 2024 · 3 min read</p>
+          <p>A screen can show you a story. A stage lets you be in the room while it happens.</p>
+          <div class="post-more" id="more-3" hidden>
+            <p>Live performance can’t be paused or replayed. Every night is slightly different, and the audience is part of what makes it work. The silence before a big moment, or the laughter that spreads across a hall, only happens when people share a space.</p>
+            <p>It also supports the actors, writers and crews behind the scenes, many of whom rely on ticket sales to keep creating new work.</p>
+          </div>
+          <button class="post-toggle" type="button" aria-expanded="false" aria-controls="more-3">Read more</button>
+        </article>
+
+        <article class="glass post reveal" data-category="tips">
+          <span class="post-tag">Tips</span>
+          <h2>First time at a live event? A simple checklist</h2>
+          <p class="post-meta">7 Oct 2024 · 2 min read</p>
+          <p>A few small things make the difference between a stressful night and a smooth one.</p>
+          <div class="post-more" id="more-4" hidden>
+            <p>Check your ticket details the day before, and plan to arrive early enough to find your seat without rushing. Charge your phone, but keep it on silent once the show starts.</p>
+            <p>Bring a light jacket, since venues can be cooler than you expect, and note where the exits are. Most importantly, switch off from the day and enjoy the experience.</p>
+          </div>
+          <button class="post-toggle" type="button" aria-expanded="false" aria-controls="more-4">Read more</button>
+        </article>
+
+        <article class="glass post reveal" data-category="books">
+          <span class="post-tag">Books</span>
+          <h2>Poetry for people who think they don’t like poetry</h2>
+          <p class="post-meta">30 Sep 2024 · 4 min read</p>
+          <p>Poetry isn’t a puzzle to solve. It’s a feeling to notice, often in just a few lines.</p>
+          <div class="post-more" id="more-5" hidden>
+            <p>Begin with short poems and read them aloud. Sound matters as much as meaning, and hearing a poem often unlocks it. Don’t worry about “getting” it on the first read; let a line or an image stay with you.</p>
+            <p>Spoken-word nights and poetry slams are a friendly way in. Hearing a poet perform their own work can change how you read everything afterwards.</p>
+          </div>
+          <button class="post-toggle" type="button" aria-expanded="false" aria-controls="more-5">Read more</button>
+        </article>
+
+        <article class="glass post reveal" data-category="culture">
+          <span class="post-tag">Culture</span>
+          <h2>Small ways to support local artists</h2>
+          <p class="post-meta">23 Sep 2024 · 3 min read</p>
+          <p>You don’t need a big budget to help creative people keep making things.</p>
+          <div class="post-more" id="more-6" hidden>
+            <p>Buy a ticket to a local show, pick up a book from an independent author, or visit a small gallery. Share what you enjoyed with friends, because word of mouth is still the most powerful promotion.</p>
+            <p>Leave a kind review, follow artists’ work online, and turn up when you say you will. Every one of those small actions adds up to a thriving creative scene.</p>
+          </div>
+          <button class="post-toggle" type="button" aria-expanded="false" aria-controls="more-6">Read more</button>
+        </article>
+
+      </div>
+
+      <div class="actions reveal"><a class="btn btn-primary" href="index.html#tickets">Browse tickets</a><a class="btn btn-ghost" href="index.html">Back to home</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>2024 EternsBooks. All rights reserved.</p>
+  <p>Demo site: no real tickets are sold. Contact: <a href="#">support@eternsbooks.com</a></p>
+</footer>
+
+</body>
+</html>

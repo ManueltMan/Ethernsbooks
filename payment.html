@@ -1,217 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="payment" data-protected>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment - EternsBooks</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3163/3163508.png" type="image/png">
-  <style>
-    .payment-container {
-      max-width: 600px;
-      margin: 2rem auto;
-      padding: 2rem;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    .payment-container h2 {
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-    .payment-methods {
-      margin-top: 1.5rem;
-    }
-    .method {
-      display: none;
-      margin-top: 1rem;
-    }
-    .method.active {
-      display: block;
-    }
-    label {
-      display: block;
-      margin: 0.6rem 0 0.3rem;
-      font-weight: bold;
-    }
-    input {
-      width: 100%;
-      padding: 0.8rem;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-    }
-    button {
-      width: 100%;
-      padding: 0.9rem;
-      background: #4b0082;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    button:hover {
-      background: #4b0082;
-    }
-    .tabs {
-      display: flex;
-      justify-content: space-around;
-      margin-bottom: 1rem;
-    }
-    .tabs button {
-      flex: 1;
-      margin: 0 0.5rem;
-      background: #f0f0f0;
-      color: #000;
-    }
-    .tabs button.active {
-      background: #4b0082;
-      color: #fff;
-    }
-    .summary {
-      margin-bottom: 1.5rem;
-      padding: 1rem;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      background: #fafafa;
-    }
-    .summary p {
-      margin: 0.5rem 0;
-    }
-  </style>
+  <title>Payment | EternsBooks</title>
+  <meta name="description" content="Choose a payment method for your EternsBooks demo booking.">
+  <meta name="theme-color" content="#050507">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
 </head>
 <body>
 
- 
-  
-  <header>
-  <nav class="navbar">
-    <div class="logo"  style="color: #fff;">EternsBooks</div>
-    <ul id="nav-links">
-      <li><a href="index.html"  style="color: #fff;">Back Home</a></li>
-    </ul>
-  </nav>
+<div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>EternsBooks</a>
+    <button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blogs</a>
+      <a href="login.html" class="btn btn-primary btn-sm" data-auth-link>Login</a>
+    </nav>
+  </div>
 </header>
-        
- 
-  <section class="payment-container">
-    <h2>Payment</h2>
-   
-    <div class="summary">
-      <p><strong>Show:</strong> <span id="confirmShow"></span></p>
-      <p><strong>Tickets:</strong> <span id="confirmTickets"></span></p>
-      <p><strong>Seat:</strong> <span id="confirmSeat"></span></p>
-      <p><strong>Date:</strong> <span id="confirmDate"></span></p>
-      <p><strong>Time:</strong> <span id="confirmTime"></span></p>
-      <p><strong>Total Price:</strong> <span id="confirmTotal"></span></p>
-    </div>
 
-    
-    <div class="tabs">
-      <button type="button" class="tab-btn active" data-method="card">Card</button>
-      <button type="button" class="tab-btn" data-method="bank">Bank Transfer</button>
-      <button type="button" class="tab-btn" data-method="ewallet">E-Wallet</button>
-    </div>
+<main id="main">
+  <section class="section page-top">
+    <div class="container narrow">
 
-    
-    <div id="card" class="method active">
-      <label for="cardNumber">Card Number</label>
-      <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+      <div id="pay-view" hidden>
+        <div class="page-title">
+          <h1 class="grad-text">Payment</h1>
+          <p>Choose how you’d like to pay.</p>
+        </div>
 
-      <label for="expiry">Expiry Date</label>
-      <input type="text" id="expiry" placeholder="MM/YY">
+        <section class="glass pay-summary" aria-labelledby="sum-title">
+          <h2 id="sum-title" style="font-size:1.1rem">Order summary</h2>
+          <dl>
+            <div><dt>Show</dt><dd id="p-show"></dd></div>
+            <div><dt>Tickets</dt><dd id="p-qty"></dd></div>
+            <div class="grand"><dt>Total</dt><dd id="p-total"></dd></div>
+          </dl>
+        </section>
 
-      <label for="cvv">CVV</label>
-      <input type="text" id="cvv" placeholder="123">
+        <div class="methods" role="group" aria-label="Payment methods">
+          <button type="button" class="method-btn" data-method="Bank transfer">
+            <span class="m-icon" aria-hidden="true">🏦</span>
+            <span>Bank transfer<small>Pay from your bank app</small></span>
+          </button>
+          <button type="button" class="method-btn" data-method="Card">
+            <span class="m-icon" aria-hidden="true">💳</span>
+            <span>Card<small>Debit or credit card</small></span>
+          </button>
+          <button type="button" class="method-btn" data-method="Crypto">
+            <span class="m-icon" aria-hidden="true">🪙</span>
+            <span>Crypto<small>Pay with digital currency</small></span>
+          </button>
+        </div>
 
-      <button type="button" id="cardPayBtn">Pay Now</button>
-    </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="index.html">Back to home</a>
+          <a class="btn btn-ghost" href="ticket.html">Back to ticket details</a>
+        </div>
+      </div>
 
-   
-    <div id="bank" class="method">
-      <p>Transfer to: <br><strong>Bank: PALMPAY</strong> <br><strong>Acct:8111973718</strong></p>
-      <label style="display:block; margin-top:1rem;">
-        <input type="checkbox" id="bankConfirm"> I have completed the transfer
-      </label>
-      <button type="button" id="bankPayBtn">Confirm Payment</button>
-    </div>
+      <div class="glass empty" id="empty-state" hidden>
+        <h1>Nothing to pay for yet</h1>
+        <p>Pick a show and fill in your details first.</p>
+        <a class="btn btn-primary" href="index.html#tickets">Browse tickets</a>
+      </div>
 
-    
-    <div id="ewallet" class="method">
-      <label for="walletId">Wallet ID</label>
-      <input type="text" id="walletId" placeholder="Enter your Wallet ID">
-
-      <button type="button" id="ewalletPayBtn">Confirm Payment</button>
     </div>
   </section>
+</main>
 
-  
-  <footer>
-    <p>&copy; 2025 EternsBooks. All rights reserved.</p>
-  </footer>
+<footer class="site-footer">
+  <p>2024 EternsBooks. All rights reserved.</p>
+  <p>Demo site: no real payments are taken. Contact: <a href="#">support@eternsbooks.com</a></p>
+</footer>
 
-  <script>
-    
-    const bookingData = JSON.parse(localStorage.getItem("bookingData")) || {};
-    document.getElementById("confirmShow").textContent = bookingData.show || "-";
-    document.getElementById("confirmTickets").textContent = bookingData.tickets || "-";
-    document.getElementById("confirmSeat").textContent = bookingData.seat || "-";
-    document.getElementById("confirmDate").textContent = bookingData.date || "-";
-    document.getElementById("confirmTime").textContent = bookingData.time || "-";
-    document.getElementById("confirmTotal").textContent =
-      bookingData.tickets ? `₦${bookingData.tickets * 5000}` : "₦0";
-
-   
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const methods = document.querySelectorAll(".method");
-
-    tabBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        tabBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        methods.forEach(m => m.classList.remove("active"));
-        document.getElementById(btn.dataset.method).classList.add("active");
-      });
-    });
-
-    
-    document.getElementById("cardPayBtn").addEventListener("click", function() {
-      const cardNumber = document.getElementById("cardNumber").value.trim();
-      const expiry = document.getElementById("expiry").value.trim();
-      const cvv = document.getElementById("cvv").value.trim();
-
-      if (!cardNumber || !expiry || !cvv) {
-        alert("Please fill in all card details before proceeding.");
-        return;
-      }
-      window.location.href = "receipt.html";
-    });
-
-  
-    document.getElementById("ewalletPayBtn").addEventListener("click", function() {
-      const walletId = document.getElementById("walletId").value.trim();
-
-      if (!walletId) {
-        alert("Please enter your e-wallet ID before proceeding.");
-        return;
-      }
-      window.location.href = "receipt.html";
-    });
-
-    
-    document.getElementById("bankPayBtn").addEventListener("click", function() {
-      const confirmCheck = document.getElementById("bankConfirm").checked;
-
-      if (!confirmCheck) {
-        alert("Please confirm you have made the transfer before proceeding.");
-        return;
-      }
-      window.location.href = "receipt.html";
-    });
-  </script>
 </body>
 </html>
